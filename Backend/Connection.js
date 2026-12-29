@@ -8,6 +8,9 @@ const connectToDatabase = async () => {
         throw new Error('Set MONGODB_URI to the MongoDB Atlas connection string before starting the server.');
     }
     const connectionString = process.env.MONGODB_URI || DEFAULT_MONGODB_URI;
+    if (/^mongodb\+srv:/i.test(connectionString) && /<[^>]+>/.test(connectionString)) {
+        throw new Error('Replace the MongoDB Atlas placeholders in MONGODB_URI.');
+    }
     if (process.env.DESKTOP_APP === 'true') {
         await migrateLegacyDatabase({
             MongoClient: mongoose.mongo.MongoClient,
@@ -16,7 +19,9 @@ const connectToDatabase = async () => {
             allowEmptyDatabase: process.env.ALLOW_EMPTY_DATABASE === 'true'
         });
     }
-    await mongoose.connect(connectionString);
+    await mongoose.connect(connectionString, {
+        serverSelectionTimeoutMS: 10000
+    });
     console.log(`Connected to MongoDB database "${mongoose.connection.name}".`);
 };
 
