@@ -4,6 +4,9 @@ const { migrateLegacyDatabase } = require('./DatabaseMigration');
 const DEFAULT_MONGODB_URI = 'mongodb://127.0.0.1:27017/BIStoremanagement';
 
 const connectToDatabase = async () => {
+    if (process.env.NODE_ENV === 'production' && !process.env.MONGODB_URI) {
+        throw new Error('Set MONGODB_URI to the MongoDB Atlas connection string before starting the server.');
+    }
     const connectionString = process.env.MONGODB_URI || DEFAULT_MONGODB_URI;
     if (process.env.DESKTOP_APP === 'true') {
         await migrateLegacyDatabase({
