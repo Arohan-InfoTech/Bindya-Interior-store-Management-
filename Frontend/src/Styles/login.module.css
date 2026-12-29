@@ -1,0 +1,13 @@
+.logincontainer {
+
+    width: 500px;
+    height: 600px;
+    display: flex;
+    border: 2px solid black;
+    border-radius: 10px;
+    justify-content: center;
+    justify-self: center;
+    align-self: center;
+    margin: auto;
+    
+}

@@ -1,0 +1,14 @@
+.build/
+node_modules/
+Frontend/node_modules/
+Backend/node_modules/
+dist/
+Frontend/dist/
+release/
+.azure/
+.env
+.env.*
+!.env.example
+!Backend/.env.example
+*.log
+npm-debug.log*

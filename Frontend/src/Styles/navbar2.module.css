@@ -1,0 +1,206 @@
+.navbar2 {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 76px;
+  box-sizing: border-box;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 30px;
+  border-bottom: 1px solid #e8eeec;
+  align-items: center;
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandMark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid #d9eae4;
+  border-radius: 13px;
+  color: #176b5b;
+  background: #edf7f3;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.brandDetails,
+.userDetails {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brandCaption {
+  color: #83949d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+}
+
+.Brandname {
+  overflow: hidden;
+  color: #203b48;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountActions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.createUserButton {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #cfe7df;
+  border-radius: 9px;
+  color: #176b5b;
+  background: #edf7f3;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.createUserButton:hover,
+.createUserButton:focus-visible {
+  border-color: #9bd2c4;
+  background: #e4f3ed;
+  outline: none;
+}
+
+.createUserButton > span:first-child {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.logoutButton {
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid #e3ebe8;
+  border-radius: 9px;
+  color: #536971;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.logoutButton:hover,
+.logoutButton:focus-visible {
+  border-color: #b7d9cd;
+  color: #176b5b;
+  background: #f2f8f6;
+  outline: none;
+}
+
+.logoutError {
+  max-width: 180px;
+  color: #a33b35;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.loggedinuser {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px 7px 8px;
+  border: 1px solid #e7eeec;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.userAvatar {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  color: #fff;
+  background: #23816f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.userName {
+  color: #304a53;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.userRole {
+  color: #83949d;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .navbar2 {
+    min-height: 68px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .accountActions {
+    gap: 7px;
+  }
+
+  .logoutButton {
+    min-height: 34px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .createUserButton {
+    min-height: 36px;
+    gap: 4px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  .brandMark {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .userRole {
+    display: none;
+  }
+
+  .loggedinuser {
+    gap: 8px;
+    padding: 5px 8px 5px 5px;
+  }
+
+  .userAvatar {
+    width: 32px;
+    height: 32px;
+  }
+}

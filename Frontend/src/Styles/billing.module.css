@@ -1,0 +1,901 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 40px 56px;
+  color: #203b48;
+  font-size: 15px;
+}
+
+.pageHeader,
+.sectionHeading,
+.savedHeading,
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pageHeader {
+  margin-bottom: 25px;
+}
+
+.viewTabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e1e8eb;
+}
+
+.tab,
+.activeTab {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #748691;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #294a57;
+}
+
+.activeTab {
+  border-bottom-color: #167c69;
+  color: #167c69;
+}
+
+.eyebrow,
+.step {
+  margin: 0 0 7px;
+  color: #6b8190;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  margin: 0;
+  color: #183541;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin: 7px 0 0;
+  color: #748691;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.card,
+.savedSection {
+  border: 1px solid #e6ecef;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(28 59 72 / 3%);
+}
+
+.card {
+  padding: 24px 26px;
+}
+
+.invoiceSection + .invoiceSection {
+  margin-top: 25px;
+  padding-top: 23px;
+  border-top: 1px solid #e8edef;
+}
+
+.sectionHeading {
+  margin-bottom: 20px;
+}
+
+.sectionHeading h2,
+.savedHeading h2 {
+  margin: 0;
+  color: #203b48;
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+}
+
+.dateField,
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  color: #536b77;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.dateField {
+  min-width: 190px;
+}
+
+.clientFields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px 18px;
+}
+
+.field input,
+.dateField input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #dce5e9;
+  border-radius: 7px;
+  outline: none;
+  color: #203b48;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 450;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.summaryField select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #dce5e9;
+  border-radius: 7px;
+  outline: none;
+  color: #203b48;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.summaryField select:focus {
+  border-color: #42a08e;
+  box-shadow: 0 0 0 3px rgb(66 160 142 / 12%);
+}
+
+.field input:focus,
+.dateField input:focus,
+.tableInput:focus {
+  border-color: #42a08e;
+  box-shadow: 0 0 0 3px rgb(66 160 142 / 12%);
+}
+
+.field input::placeholder,
+.tableInput::placeholder {
+  color: #9aaab2;
+}
+
+.primaryButton,
+.secondaryButton,
+.addButton {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.primaryButton {
+  color: #fff;
+  background: #167c69;
+  box-shadow: 0 3px 8px rgb(22 124 105 / 14%);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #106b5a;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.secondaryButton {
+  color: #35515e;
+  border-color: #dce5e9;
+  background: #fff;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  border-color: #9db5bd;
+  background: #f9fbfc;
+}
+
+.addButton {
+  min-height: 37px;
+  padding: 0 12px;
+  border-color: #cfe7e1;
+  color: #147461;
+  background: #f2faf7;
+  font-size: 12px;
+}
+
+.addButton:hover {
+  border-color: #9bd2c4;
+  background: #e8f6f1;
+}
+
+.addButton span {
+  margin-right: 4px;
+  font-size: 17px;
+  vertical-align: -1px;
+}
+
+.tableScroller {
+  overflow-x: auto;
+  margin: 0 -2px;
+}
+
+.itemsTable,
+.savedTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.itemsTable {
+  min-width: 790px;
+}
+
+.savedTable {
+  min-width: 600px;
+}
+
+.itemsTable th,
+.savedTable th {
+  padding: 0 10px 12px;
+  border-bottom: 1px solid #e8edef;
+  color: #7d8d96;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.itemsTable td,
+.savedTable td {
+  height: 58px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #edf1f3;
+  color: #294a57;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.itemsTable tbody tr:last-child td,
+.savedTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.serial {
+  width: 62px;
+  color: #71838c !important;
+  font-weight: 650;
+}
+
+.tableInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 165px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #e1e8eb;
+  border-radius: 6px;
+  outline: none;
+  color: #203b48;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.quantityInput {
+  min-width: 85px;
+  text-align: right;
+}
+
+.productId {
+  color: #71838c !important;
+}
+
+.amount {
+  min-width: 110px;
+  color: #294a57;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.removeButton {
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 5px;
+  color: #9a5c5a;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.removeButton:hover:not(:disabled) {
+  background: #fff4f3;
+}
+
+.removeButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.chargeNote {
+  margin: 0;
+  color: #82919a;
+  font-size: 12px;
+}
+
+.invoiceTotalsRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+  padding: 14px;
+  border: 1px solid #dfece8;
+  border-radius: 9px;
+  background: #f5faf8;
+}
+
+.summaryCell,
+.summaryField,
+.grandTotal {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #e1ece8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.summaryCell {
+  color: #536b77;
+  font-size: 13px;
+}
+
+.summaryCell strong {
+  color: #294752;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.summaryField {
+  gap: 8px;
+  color: #536b77;
+  font-size: 13px;
+}
+
+.summaryField input {
+  height: 40px;
+}
+
+.grandTotal {
+  border-color: #cfe7df;
+  background: #eaf5f1;
+  color: #203b48;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.grandTotal strong {
+  color: #176b5b;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.netIncomeSummary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 12px;
+  color: #536b77;
+  font-size: 13px;
+}
+
+.netIncomeSummary span {
+  display: grid;
+  gap: 3px;
+}
+
+.netIncomeSummary small {
+  color: #82919a;
+  font-size: 11px;
+  font-weight: 450;
+}
+
+.netIncomeSummary strong {
+  color: #176b5b;
+  font-size: 18px;
+}
+
+.formFooter {
+  min-height: 44px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e8edef;
+  gap: 24px;
+}
+
+.formActions,
+.billActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formActions {
+  flex: 0 0 auto;
+}
+
+.statusMessage {
+  min-height: 18px;
+  margin: 0;
+  color: #397c6e;
+  font-size: 13px;
+}
+
+.savedSection {
+  margin-top: 34px;
+  padding: 23px 26px 18px;
+}
+
+.clientBillLayout {
+  display: grid;
+  gap: 18px;
+}
+
+.clientBillLayout .savedSection {
+  margin-top: 0;
+}
+
+.savedHeading {
+  margin-bottom: 17px;
+}
+
+.clientBillList {
+  border-top: 1px solid #edf1f3;
+}
+
+.clientBillItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 68px;
+  padding: 8px 0;
+  border-bottom: 1px solid #edf1f3;
+}
+
+.clientBillDetails {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.clientBillDetails strong {
+  overflow: hidden;
+  color: #294752;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clientBillDetails span,
+.clientCopyHeader p {
+  margin: 0;
+  color: #83929a;
+  font-size: 12px;
+}
+
+.clientBillAmount {
+  color: #294752;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.viewBillButton {
+  padding: 7px 10px;
+  border: 1px solid #cfe7e1;
+  border-radius: 6px;
+  color: #147461;
+  background: #f2faf7;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.viewBillButton:hover {
+  background: #e8f6f1;
+}
+
+.editBillButton {
+  padding: 7px 10px;
+  border: 1px solid #dce5e9;
+  border-radius: 6px;
+  color: #35515e;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.editBillButton:hover {
+  background: #f9fbfc;
+}
+
+.clientCopyHeader,
+.analysisHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.clientCopyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.clientCopyHeader h2,
+.analysisHeader h2 {
+  margin: 0 0 6px;
+  color: #203b48;
+  font-size: 19px;
+  font-weight: 680;
+}
+
+.clientBillTotal {
+  display: grid;
+  justify-content: end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.clientBillTotal > div {
+  display: flex;
+  min-width: 260px;
+  justify-content: space-between;
+  gap: 24px;
+  color: #536b77;
+  font-size: 13px;
+}
+
+.clientBillTotal strong {
+  color: #294752;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.clientBillTotal .clientPayable {
+  padding-top: 12px;
+  border-top: 1px solid #dfe7ea;
+  color: #203b48;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.clientPayable strong {
+  color: #176b5b;
+  font-size: 19px;
+}
+
+.dateRange {
+  display: flex;
+  gap: 12px;
+}
+
+.dateRange .field {
+  min-width: 150px;
+}
+
+.dateRange input {
+  height: 39px;
+}
+
+.analysisCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.analysisCard {
+  display: grid;
+  min-height: 96px;
+  align-content: center;
+  gap: 9px;
+  padding: 16px 18px;
+  border: 1px solid #e6ecef;
+  border-radius: 9px;
+  background: #fbfcfc;
+}
+
+.analysisCard span {
+  color: #748691;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.analysisCard strong {
+  color: #203b48;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.analysisNotice {
+  margin: 0;
+  padding: 16px 0;
+  color: #9a5c5a;
+  font-size: 13px;
+}
+
+.billCount {
+  padding: 5px 9px;
+  border-radius: 20px;
+  color: #54706f;
+  background: #f0f6f4;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 21px 0 14px;
+  color: #81919a;
+  font-size: 14px;
+  text-align: center;
+}
+
+.inlineNotice {
+  margin: 12px 0 0;
+  color: #82919a;
+  font-size: 12px;
+}
+
+.errorBanner {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #f0d7d4;
+  border-radius: 8px;
+  color: #8d4541;
+  background: #fff7f6;
+  font-size: 13px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 26px 20px 40px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .invoiceTotalsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clientFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analysisCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analysisHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 23px 14px 32px;
+  }
+
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .pageHeader > button {
+    width: 100%;
+  }
+
+  .viewTabs {
+    overflow-x: auto;
+  }
+
+  .tab,
+  .activeTab {
+    flex: 0 0 auto;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .card,
+  .savedSection {
+    padding: 18px 15px;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+  }
+
+  .dateField {
+    width: 100%;
+  }
+
+  .sectionHeading:has(.dateField) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clientFields {
+    grid-template-columns: 1fr;
+  }
+
+  .clientBillItem {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .clientBillAmount {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .viewBillButton {
+    grid-column: auto;
+  }
+
+  .billActions {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  .clientCopyHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clientBillTotal > div {
+    min-width: 0;
+  }
+
+  .dateRange,
+  .dateRange .field {
+    width: 100%;
+  }
+
+  .dateRange {
+    flex-direction: column;
+  }
+
+  .analysisCards {
+    grid-template-columns: 1fr;
+  }
+
+  .chargeNote {
+    padding-top: 4px;
+  }
+
+  .invoiceTotalsRow {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .formFooter {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .formActions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .formActions button {
+    width: 100%;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .printArea,
+  .printArea * {
+    visibility: visible;
+  }
+
+  .printArea {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .clientCopyActions {
+    display: none;
+  }
+}
+
+
+
+/* ── Discount field ─────────────────────────────────────────────────────── */
+
+.discountField {
+  gap: 6px;
+}
+
+.discountSaved {
+  color: #176b5b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.discountError {
+  color: #9a5c5a;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.recoveryNote {
+  margin: 12px 0 0;
+  color: #397c6e;
+  font-size: 12px;
+  line-height: 1.5;
+}

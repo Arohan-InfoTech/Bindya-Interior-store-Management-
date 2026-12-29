@@ -1,0 +1,301 @@
+.navbar {
+    display: flex;
+    flex: 0 0 264px;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 24px 16px;
+    color: #203b48;
+    background: #fff;
+    border-right: 1px solid #e5ecea;
+    transition: flex-basis 180ms ease, padding 180ms ease;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 8px 30px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.brand::-webkit-details-marker {
+    display: none;
+}
+
+.logoMark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid #197b68;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(145deg, #23816f, #176b5b);
+    box-shadow: 0 5px 12px rgb(35 129 111 / 16%);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.brandText {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brandName {
+    color: #203b48;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+.brandCaption {
+    color: #83949d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.menuToggle {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-left: auto;
+    border: 1px solid #e1e9e9;
+    border-radius: 10px;
+    color: #41606a;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.brand:hover .menuToggle,
+.brand:focus-visible .menuToggle {
+    border-color: #b7d9cd;
+    background: #edf7f3;
+    outline: none;
+}
+
+.menuToggle span {
+    width: 15px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.navigation {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.navbar:not([open]) {
+    flex-basis: 80px;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+.navbar:not([open]) .brand {
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.navbar:not([open]) .brandText,
+.navbar:not([open]) .sectionLabel,
+.navbar:not([open]) .itemLabel,
+.navbar:not([open]) .itemArrow {
+    display: none;
+}
+
+.navbar:not([open]) .menuToggle {
+    margin-left: 0;
+}
+
+.navbar:not([open]) .navItem {
+    justify-content: center;
+    padding: 0;
+}
+
+@media (min-width: 641px) {
+    .navbar:not([open]) .navigation {
+        display: flex;
+    }
+
+    .navbar:not([open]):hover,
+    .navbar:not([open]):focus-within {
+        position: relative;
+        z-index: 3;
+        flex-basis: 264px;
+        padding-right: 16px;
+        padding-left: 16px;
+        box-shadow: 8px 0 20px rgb(28 59 72 / 8%);
+    }
+
+    .navbar:not([open]):hover .brand,
+    .navbar:not([open]):focus-within .brand {
+        flex-direction: row;
+        gap: 12px;
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .navbar:not([open]):hover .brandText,
+    .navbar:not([open]):focus-within .brandText {
+        display: flex;
+    }
+
+    .navbar:not([open]):hover .sectionLabel,
+    .navbar:not([open]):focus-within .sectionLabel,
+    .navbar:not([open]):hover .itemLabel,
+    .navbar:not([open]):focus-within .itemLabel,
+    .navbar:not([open]):hover .itemArrow,
+    .navbar:not([open]):focus-within .itemArrow {
+        display: inline;
+    }
+
+    .navbar:not([open]):hover .menuToggle,
+    .navbar:not([open]):focus-within .menuToggle {
+        margin-left: auto;
+    }
+
+    .navbar:not([open]):hover .navItem,
+    .navbar:not([open]):focus-within .navItem {
+        justify-content: flex-start;
+        padding: 0 11px;
+    }
+}
+
+.sectionLabel {
+    margin: 0 10px 8px;
+    color: #8998a0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    gap: 11px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    box-sizing: border-box;
+    color: #50656d;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 550;
+    text-align: left;
+    text-decoration: none;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.navItem:hover,
+.navItem:focus-visible {
+    border-color: #d7ebe5;
+    color: #176b5b;
+    background: #f2f8f6;
+    transform: translateX(2px);
+    outline: none;
+}
+
+.active,
+.active:hover {
+    border-color: #d2e9e2;
+    color: #176b5b;
+    background: #eaf5f1;
+    font-weight: 650;
+}
+
+.active:hover {
+    border-color: #b9ddd1;
+    background: #e2f1ec;
+}
+
+.itemIcon {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    place-items: center;
+    border: 1px solid #dcebe6;
+    border-radius: 9px;
+    color: #26836f;
+    background: #edf7f3;
+    font-size: 12px;
+    font-weight: 700;
+    transition: color 160ms ease, background-color 160ms ease;
+}
+
+.navItem:hover .itemIcon,
+.navItem:focus-visible .itemIcon,
+.active .itemIcon {
+    border-color: transparent;
+    color: #fff;
+    background: #23816f;
+}
+
+.itemArrow {
+    margin-left: auto;
+    color: #92a0a6;
+    font-size: 21px;
+    line-height: 1;
+    transition: color 160ms ease;
+}
+
+.navItem:hover .itemArrow,
+.navItem:focus-visible .itemArrow,
+.active .itemArrow {
+    color: #23816f;
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        min-height: auto;
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 14px 16px;
+        border-right: 0;
+        border-bottom: 1px solid #e5ecea;
+    }
+
+    .brand {
+        padding-bottom: 14px;
+    }
+
+    .navbar:not([open]) .brand {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+    }
+
+    .navbar:not([open]) .navigation {
+        display: none;
+    }
+
+    .navbar:not([open]) .menuToggle {
+        margin-left: auto;
+    }
+}

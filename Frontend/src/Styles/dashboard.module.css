@@ -1,0 +1,528 @@
+.dashboard {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #F6F7FB;
+}
+
+.content {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.authStatus {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 24px;
+    color: #536971;
+    background: #f6f7fb;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.updatepanel {
+    display: flex;
+    width: 100%;
+    min-height: 210px;
+    box-sizing: border-box;
+    align-items: stretch;
+    justify-content: space-evenly;
+    gap: 18px;
+    padding: 18px 24px;
+}
+
+.totalbills,
+.RecentPurchase,
+.Netrevenue {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 174px;
+    max-width: 360px;
+    flex: 1 1 220px;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    overflow: hidden;
+    padding: 22px 24px;
+    border: 1px solid #e3ebe8;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(32 59 72 / 6%);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.totalbills::before,
+.RecentPurchase::before,
+.Netrevenue::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #23816f;
+    content: "";
+}
+
+.RecentPurchase::before {
+    background: #d29a43;
+}
+
+.Netrevenue::before {
+    background: #527ec0;
+}
+
+.totalbills:hover,
+.RecentPurchase:hover,
+.Netrevenue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgb(32 59 72 / 10%);
+}
+
+.totalbills h2,
+.RecentPurchase h2,
+.Netrevenue h2 {
+    margin: 0;
+    color: #788a91;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+    line-height: 1.45;
+    text-transform: uppercase;
+}
+
+.totalbills strong,
+.RecentPurchase strong,
+.Netrevenue strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #203b48;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 750;
+    line-height: 1.15;
+}
+
+.RecentPurchase strong {
+    font-size: clamp(18px, 2vw, 24px);
+}
+
+.RecentPurchase p {
+    margin: 0;
+    color: #7d8c92;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.Notes {
+    display: flex;
+    width: auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 20px;
+    margin: 8px 24px 24px;
+    padding: 24px;
+    border: 1px solid #e3ebe8;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #fff, #f8fbfa);
+    box-shadow: 0 6px 20px rgb(32 59 72 / 4%);
+}
+
+.notesHeader h2 {
+    margin: 0 0 6px;
+    color: #203b48;
+    font-size: 19px;
+    font-weight: 720;
+}
+
+.notesHeader p {
+    margin: 0;
+    color: #7d8c92;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.noteForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.noteComposerHeading {
+    margin: 0;
+    color: #304a53;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.noteTitleField {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.noteTitleField span {
+    color: #536971;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.noteTitleField input {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border: 1px solid #dfe9e5;
+    border-radius: 10px;
+    outline: none;
+    color: #203b48;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+}
+
+.noteTitleField input:focus {
+    border-color: #74b6a4;
+    box-shadow: 0 0 0 3px rgb(35 129 111 / 10%);
+}
+
+.editorToolbar {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid #e4ece9;
+    border-radius: 11px 11px 0 0;
+    background: #f7faf9;
+}
+
+.toolbarButton,
+.toolbarButtonActive {
+    min-width: 34px;
+    min-height: 32px;
+    padding: 0 9px;
+    border: 1px solid #dfe9e5;
+    border-radius: 7px;
+    color: #536971;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.toolbarButton:hover:not(:disabled),
+.toolbarButtonActive {
+    border-color: #b7d9cd;
+    color: #176b5b;
+    background: #eaf5f1;
+}
+
+.toolbarButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.emojiHint {
+    margin-left: auto;
+    color: #829198;
+    font-size: 11px;
+}
+
+.noteEditor {
+    min-height: 170px;
+    margin-top: -12px;
+    border: 1px solid #dfe9e5;
+    border-top: 0;
+    border-radius: 0 0 11px 11px;
+    background: #fff;
+}
+
+.noteEditor :global(.tiptap) {
+    min-height: 148px;
+    padding: 13px 15px;
+    outline: none;
+    color: #304a53;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.noteEditor :global(.tiptap p.is-editor-empty:first-child::before) {
+    float: left;
+    height: 0;
+    color: #9aa8ad;
+    content: attr(data-placeholder);
+    pointer-events: none;
+}
+
+.noteEditor :global(.tiptap h1),
+.noteEditor :global(.tiptap h2),
+.notePreview :global(.tiptap h1),
+.notePreview :global(.tiptap h2) {
+    margin: 0.65em 0 0.35em;
+    color: #203b48;
+    line-height: 1.35;
+}
+
+.noteEditor :global(.tiptap blockquote),
+.notePreview :global(.tiptap blockquote) {
+    margin: 0.7em 0;
+    padding-left: 12px;
+    border-left: 3px solid #9dcbbb;
+    color: #6f8188;
+}
+
+.noteEditor :global(.tiptap ul),
+.noteEditor :global(.tiptap ol),
+.notePreview :global(.tiptap ul),
+.notePreview :global(.tiptap ol) {
+    padding-left: 1.5em;
+}
+
+.noteFormFooter {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.noteMessage {
+    min-height: 18px;
+    margin: 0;
+    color: #487765;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.noteActions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+.noteSaveButton,
+.noteCancelButton,
+.noteEditButton {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.noteSaveButton {
+    color: #fff;
+    background: #23816f;
+}
+
+.noteSaveButton:hover:not(:disabled) {
+    background: #176b5b;
+}
+
+.noteSaveButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.noteCancelButton,
+.noteEditButton {
+    border-color: #dce8e4;
+    color: #536971;
+    background: #fff;
+}
+
+.noteCancelButton:hover,
+.noteEditButton:hover:not(:disabled) {
+    border-color: #b7d9cd;
+    color: #176b5b;
+    background: #f2f8f6;
+}
+
+.savedNotes {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.savedNotes > h3 {
+    margin: 0;
+    color: #304a53;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.noteList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 12px;
+}
+
+.noteCard {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e3ebe8;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.noteCardHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #edf2f0;
+}
+
+.noteCardHeader h4 {
+    margin: 0 0 4px;
+    color: #304a53;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.noteCardHeader time {
+    color: #8a989d;
+    font-size: 10px;
+}
+
+.noteEditButton {
+    min-height: 30px;
+    padding: 0 10px;
+}
+
+.noteEditButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.notePreview {
+    min-height: 30px;
+    padding-top: 8px;
+    color: #536971;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.notePreview :global(.tiptap p) {
+    margin: 0.35em 0;
+}
+
+.notesEmpty,
+.noteError {
+    margin: 0;
+    padding: 14px;
+    border: 1px dashed #dfe9e5;
+    border-radius: 10px;
+    color: #829198;
+    font-size: 12px;
+}
+
+.noteError {
+    color: #a45b50;
+}
+
+.notePreview :global(.tiptap) {
+    outline: none;
+}
+
+.notePreview :global(.tiptap > :first-child) {
+    margin-top: 0;
+}
+
+.notePreview :global(.tiptap > :last-child) {
+    margin-bottom: 0;
+}
+
+.notesEmpty {
+    line-height: 1.6;
+}
+
+.Notes p {
+    color: #7d8c92;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .updatepanel {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .totalbills,
+    .RecentPurchase,
+    .Netrevenue {
+        max-width: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .updatepanel {
+        min-height: 0;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .totalbills,
+    .RecentPurchase,
+    .Netrevenue {
+        min-height: 145px;
+        flex: 1 1 180px;
+        padding: 18px 20px;
+    }
+
+    .Notes {
+        margin: 4px 16px 18px;
+        padding: 18px;
+    }
+
+    .noteFormFooter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .noteActions {
+        width: 100%;
+    }
+
+    .noteSaveButton,
+    .noteCancelButton {
+        flex: 1;
+    }
+
+    .emojiHint {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .totalbills,
+    .RecentPurchase,
+    .Netrevenue {
+        transition: none;
+    }
+}

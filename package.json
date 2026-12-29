@@ -1,0 +1,76 @@
+{
+  "name": "store-management-software",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "desktop/main.js",
+  "scripts": {
+    "dev": "concurrently -n BACKEND,FRONTEND \"npm run dev --prefix Backend\" \"npm run dev --prefix Frontend\"",
+    "build": "npm ci --prefix Frontend && npm run build --prefix Frontend && npm ci --prefix Backend",
+    "start": "npm start --prefix Backend",
+    "test": "npm test --prefix Backend",
+    "desktop:dev": "npm run build --prefix Frontend && electron .",
+    "desktop:build": "node desktop/prepare-mongodb.js && npm run build --prefix Frontend && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.storemanagement.desktop",
+    "productName": "Store Management",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "Backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!tests/**",
+          "!Scripts/**",
+          "!README.md",
+          "!package-lock.json",
+          "!**/.env*"
+        ]
+      },
+      {
+        "from": "Backend/node_modules",
+        "to": "backend/node_modules",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "Frontend/dist",
+        "to": "frontend"
+      },
+      {
+        "from": ".build/mongodb",
+        "to": "mongodb",
+        "filter": [
+          "mongod.exe",
+          "LICENSE-Community.txt",
+          "MPL-2",
+          "THIRD-PARTY-NOTICES"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
