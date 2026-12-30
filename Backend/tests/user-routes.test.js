@@ -26,6 +26,37 @@ test('allows the configured frontend origin for login preflight requests', async
       }
     })
 
+    test('allows configured dashboard origins for API requests', async () => {
+      const previousOrigins = process.env.FRONTEND_ORIGINS
+      process.env.FRONTEND_ORIGINS = 'https://bindya-interior-store-management-1.onrender.com'
+
+      const app = createApp(undefined, undefined, undefined, undefined, {
+        requireAuth: false
+      })
+      const server = app.listen(0)
+      await once(server, 'listening')
+
+      try {
+        const response = await fetch(`http://127.0.0.1:${server.address().port}/api/health`, {
+          headers: {
+            Origin: 'https://bindya-interior-store-management-1.onrender.com'
+          }
+        })
+
+        assert.equal(response.status, 200)
+        assert.equal(
+          response.headers.get('access-control-allow-origin'),
+          'https://bindya-interior-store-management-1.onrender.com'
+        )
+      } finally {
+        await new Promise((resolve, reject) => {
+          server.close(error => error ? reject(error) : resolve())
+        })
+        if (previousOrigins === undefined) delete process.env.FRONTEND_ORIGINS
+        else process.env.FRONTEND_ORIGINS = previousOrigins
+      }
+    })
+
     assert.equal(response.status, 204)
     assert.equal(
       response.headers.get('access-control-allow-origin'),
