@@ -2,9 +2,9 @@ services:
   - type: web
     name: bindya-interior-store-management
     runtime: node
-    rootDir: Backend
+    rootDir: .
     plan: free
-    buildCommand: npm ci
+    buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
@@ -20,23 +20,3 @@ services:
         sync: false
       - key: FRONTEND_ORIGINS
         value: https://bindya-interior-store-management-1.onrender.com,https://bindya-interior-store-frontend.onrender.com
-
-  - type: web
-    name: bindya-interior-store-frontend
-    runtime: static
-    rootDir: Frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_URL
-        value: https://bindya-interior-store-management.onrender.com
-    routes:
-      - type: rewrite
-        source: /dashboard
-        destination: /index.html
-      - type: rewrite
-        source: /dashboard/*
-        destination: /index.html
-      - type: rewrite
-        source: /*
-        destination: /index.html
