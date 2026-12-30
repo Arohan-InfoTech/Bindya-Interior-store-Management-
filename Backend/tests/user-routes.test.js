@@ -6,6 +6,40 @@ const { createApp, ensureDefaultAdmin } = require('../Server')
 
 process.env.JWT_SECRET = 'test-secret-that-is-never-used-outside-tests'
 
+test('allows the configured frontend origin for login preflight requests', async () => {
+  const previousOrigins = process.env.FRONTEND_ORIGINS
+  process.env.FRONTEND_ORIGINS = 'https://bindya-interior-store-management-1.onrender.com'
+
+  const app = createApp(undefined, undefined, undefined, undefined, {
+    requireAuth: false
+  })
+  const server = app.listen(0)
+  await once(server, 'listening')
+
+  try {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/api/users/login`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://bindya-interior-store-management-1.onrender.com',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'content-type'
+      }
+    })
+
+    assert.equal(response.status, 204)
+    assert.equal(
+      response.headers.get('access-control-allow-origin'),
+      'https://bindya-interior-store-management-1.onrender.com'
+    )
+  } finally {
+    await new Promise((resolve, reject) => {
+      server.close(error => error ? reject(error) : resolve())
+    })
+    if (previousOrigins === undefined) delete process.env.FRONTEND_ORIGINS
+    else process.env.FRONTEND_ORIGINS = previousOrigins
+  }
+})
+
 const createMockUserModel = () => {
   const users = []
 
