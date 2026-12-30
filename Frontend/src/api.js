@@ -9,6 +9,10 @@ export const resolveApiBaseUrl = () => {
     return 'http://127.0.0.1:3000'
   }
 
+  if (hostname.endsWith('.onrender.com')) {
+    return 'https://bindya-interior-store-management.onrender.com'
+  }
+
   return ''
 }
 

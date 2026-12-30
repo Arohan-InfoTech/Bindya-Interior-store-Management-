@@ -433,7 +433,7 @@ const createApp = (
 
     app.use(cors({
         origin: (origin, callback) => {
-            const normalizedOrigin = origin?.replace(/\/+$/, '');
+            const normalizedOrigin = origin?.trim().replace(/\/+$/, '');
             if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin) || allowedOrigins.includes('*')) {
                 callback(null, true);
                 return;
