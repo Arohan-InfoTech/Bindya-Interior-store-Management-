@@ -436,6 +436,16 @@ const createApp = (
                 callback(null, true);
                 return;
             }
+            try {
+                const originUrl = new URL(origin);
+                if (originUrl.protocol === 'https:' &&
+                    originUrl.hostname === 'bindya-interior-store-management-1.onrender.com') {
+                    callback(null, true);
+                    return;
+                }
+            } catch {
+                // The origin is malformed or absent.
+            }
             callback(null, false);
         },
         credentials: true
