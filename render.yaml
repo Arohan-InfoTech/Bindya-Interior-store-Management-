@@ -29,8 +29,11 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://bindya-interior-store-management.onrender.com
+        value: ""
     routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://bindya-interior-store-management.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html

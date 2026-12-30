@@ -9,9 +9,7 @@ export const resolveApiBaseUrl = () => {
     return 'http://127.0.0.1:3000'
   }
 
-  if (hostname.endsWith('.onrender.com')) {
-    return 'https://bindya-interior-store-management.onrender.com'
-  }
-
+  // Use same-origin API requests on Render. render.yaml rewrites /api/*
+  // to the backend service, avoiding browser CORS and cross-site cookies.
   return ''
 }
