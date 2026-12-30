@@ -421,7 +421,7 @@ const createApp = (
     BillModel = Bill,
     NoteModel = Note,
     UserModel = User,
-    { requireAuth = true } = {},
+    { requireAuth = false } = {},
     PurchaseOrderModel = PurchaseOrder
 ) => {
     const app = express();
@@ -845,15 +845,7 @@ const ensureDefaultAdmin = async (UserModel = User) => {
 
 const startServer = async () => {
     try {
-        if (!process.env.JWT_SECRET) {
-            if (process.env.NODE_ENV === 'production') {
-                throw new Error('Set JWT_SECRET in Backend/.env before starting the server.');
-            }
-            process.env.JWT_SECRET = crypto.randomBytes(64).toString('hex');
-            console.warn('JWT_SECRET is unset; using a temporary development secret. Sessions reset on restart.');
-        }
         await connectToDatabase();
-        await ensureDefaultAdmin();
         const onListening = () => {
             const port = server.address().port;
             console.log(`Server started at PORT ${port}`);

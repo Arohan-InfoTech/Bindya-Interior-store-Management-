@@ -5,7 +5,6 @@ import { resolveApiBaseUrl } from '../api'
 const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
 const PURCHASE_ORDERS_API_URL = `${API_BASE_URL}/api/purchase-orders`
-const ME_API_URL = `${API_BASE_URL}/api/users/me`
 
 const createEmptyProduct = () => ({
   Name: '',
@@ -182,15 +181,8 @@ const Purchase = () => {
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
-  const [currentUser, setCurrentUser] = useState(null)
   const [whatsappDraft, setWhatsappDraft] = useState(null)
   const productPrice = calculateProductPrice(product)
-
-  useEffect(() => {
-    requestApi(ME_API_URL)
-      .then((user) => setCurrentUser(user))
-      .catch(() => setCurrentUser(null))
-  }, [])
 
   useEffect(() => {
     let active = true
@@ -387,7 +379,7 @@ const Purchase = () => {
         setWhatsappDraft({
           message: formatPurchaseOrder({
             purchaseOrder: savedOrder,
-            preparedBy: currentUser?.UserName ?? 'Unknown',
+            preparedBy: 'Store staff',
             preparedAt: new Date().toLocaleString(),
           }),
         })

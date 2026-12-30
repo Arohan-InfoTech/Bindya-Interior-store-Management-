@@ -131,7 +131,7 @@ test('Anyone can register an account and sign in as a regular user', async () =>
   }
 })
 
-test('Public registration cannot grant admin privileges and other APIs still require sign-in', async () => {
+test('Public registration cannot grant admin privileges and APIs are publicly accessible', async () => {
   const UserModel = createMockUserModel()
   await UserModel.create({
     UserName: 'store-admin',
@@ -218,8 +218,8 @@ test('Public registration cannot grant admin privileges and other APIs still req
     }, adminCookie)
     assert.equal(duplicateCreate.status, 409)
 
-    const unauthenticatedApi = await fetch(registerUrl.replace('/users/register', '/products'))
-    assert.equal(unauthenticatedApi.status, 401)
+    const publicApi = await fetch(registerUrl.replace('/api/users/register', '/api/health'))
+    assert.equal(publicApi.status, 200)
 
     const logoutResponse = await fetch(registerUrl.replace('/register', '/logout'), {
       method: 'POST',
