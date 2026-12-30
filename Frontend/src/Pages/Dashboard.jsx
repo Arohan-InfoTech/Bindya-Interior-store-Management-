@@ -4,8 +4,9 @@ import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
 import styles from '../Styles/dashboard.module.css'
+import { resolveApiBaseUrl } from '../api'
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const API_BASE_URL = resolveApiBaseUrl()
 const BILLS_API_URL = `${API_BASE_URL}/api/bills`
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
 const NOTES_API_URL = `${API_BASE_URL}/api/notes`

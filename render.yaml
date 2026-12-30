@@ -19,7 +19,7 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: FRONTEND_ORIGINS
-        sync: false
+        value: https://bindya-interior-store-frontend.onrender.com
 
   - type: web
     name: bindya-interior-store-frontend
@@ -29,7 +29,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://bindya-interior-store-management.onrender.com
     routes:
       - type: rewrite
         source: /*

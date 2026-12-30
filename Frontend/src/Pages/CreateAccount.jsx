@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import styles from '../Styles/createaccount.module.css'
+import { resolveApiBaseUrl } from '../api'
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const API_BASE_URL = resolveApiBaseUrl()
 const REGISTER_URL = `${API_BASE_URL}/api/users/register`
 
 const requestRegistration = async (username, password) => {

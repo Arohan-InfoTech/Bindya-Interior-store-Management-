@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import styles from '../Styles/navbar2.module.css'
 import { useNavigate } from 'react-router-dom'
+import { resolveApiBaseUrl } from '../api'
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const API_BASE_URL = resolveApiBaseUrl()
 
 const Navbar2 = ({ currentUser }) => {
   const navigate = useNavigate()

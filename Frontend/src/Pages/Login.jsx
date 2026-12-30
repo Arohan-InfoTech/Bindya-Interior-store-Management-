@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styles from '../Styles/createaccount.module.css'
+import { resolveApiBaseUrl } from '../api'
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const API_BASE_URL = resolveApiBaseUrl()
 const LOGIN_URL = `${API_BASE_URL}/api/users/login`
 
 const Login = () => {

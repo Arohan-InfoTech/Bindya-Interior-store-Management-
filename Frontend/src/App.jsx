@@ -10,8 +10,9 @@ import Purchase from './Pages/Purchase'
 import Quotation from './Pages/Quotation'
 import Stock from './Pages/Stock'
 import styles from './Styles/dashboard.module.css'
+import { resolveApiBaseUrl } from './api'
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const API_BASE_URL = resolveApiBaseUrl()
 
 const AuthenticatedWorkspace = () => {
   const [authStatus, setAuthStatus] = useState('checking')

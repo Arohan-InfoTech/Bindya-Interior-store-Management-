@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import styles from '../Styles/stock.module.css'
+import { resolveApiBaseUrl } from '../api'
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
 
 const PRODUCT_FIELDS = [
