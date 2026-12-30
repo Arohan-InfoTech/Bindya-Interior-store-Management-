@@ -439,7 +439,10 @@ const createApp = (
             try {
                 const originUrl = new URL(origin);
                 if (originUrl.protocol === 'https:' &&
-                    originUrl.hostname === 'bindya-interior-store-management-1.onrender.com') {
+                    (
+                        originUrl.hostname === 'bindya-interior-store-management-1.onrender.com' ||
+                        originUrl.hostname === 'bindya-interior-store-frontend.onrender.com'
+                    )) {
                     callback(null, true);
                     return;
                 }
