@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
 import styles from '../Styles/dashboard.module.css'
 import { resolveApiBaseUrl } from '../api'
@@ -12,7 +11,6 @@ const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
 const NOTES_API_URL = `${API_BASE_URL}/api/notes`
 const NOTE_EXTENSIONS = [
   StarterKit,
-  Underline,
   Placeholder.configure({ placeholder: 'Write your note here...' }),
 ]
 const EMPTY_NOTE_CONTENT = { type: 'doc', content: [{ type: 'paragraph' }] }

@@ -5,6 +5,24 @@ import { resolveApiBaseUrl } from '../api'
 const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
 const PURCHASE_ORDERS_API_URL = `${API_BASE_URL}/api/purchase-orders`
+const LOCAL_PURCHASE_ORDERS_KEY = 'bindya-local-purchase-orders'
+
+const readLocalPurchaseOrders = () => {
+  try {
+    const orders = JSON.parse(localStorage.getItem(LOCAL_PURCHASE_ORDERS_KEY) || '[]')
+    return Array.isArray(orders) ? orders : []
+  } catch {
+    return []
+  }
+}
+
+const saveLocalPurchaseOrders = (orders) => {
+  try {
+    localStorage.setItem(LOCAL_PURCHASE_ORDERS_KEY, JSON.stringify(orders))
+  } catch {
+    // The order remains available in the current page state.
+  }
+}
 
 const createEmptyProduct = () => ({
   Name: '',
@@ -208,7 +226,12 @@ const Purchase = () => {
               PurchaseDate: '',
             })),
           )
-          setPurchaseOrders(savedOrders)
+          setPurchaseOrders([
+            ...readLocalPurchaseOrders(),
+            ...savedOrders.filter((serverOrder) =>
+              !readLocalPurchaseOrders().some((localOrder) => localOrder.Id === serverOrder.Id),
+            ),
+          ])
           setLoadError('')
         }
       } catch (error) {
@@ -385,7 +408,70 @@ const Purchase = () => {
         })
       }
     } catch (error) {
-      setMessage(`Could not save purchase order: ${error.message}`)
+      const localOrder = {
+        Id: `PO-LOCAL-${Date.now()}`,
+        SellerName: sellerName.trim(),
+        PurchaseDate: purchaseDate,
+        Products: draftItems.map((item) => ({
+          ProductName: item.Name,
+          ProductId: item.Id,
+          Quantity: item.Quantity,
+          PurchaseAmount: item.PurchaseAmount,
+          PurchaseLaborcharge: item.PurchaseLaborcharge,
+          PurchaseTransportationcharge: item.PurchaseTransportationcharge,
+          ProductPrice: calculateProductPrice(item),
+          LineTotal: calculateProductPrice(item) * item.Quantity,
+        })),
+        TotalAmount: draftItems.reduce(
+          (total, item) => total + calculateProductPrice(item) * item.Quantity,
+          0,
+        ),
+        LocalOnly: true,
+      }
+      const localOrders = [localOrder, ...readLocalPurchaseOrders()]
+      saveLocalPurchaseOrders(localOrders)
+      setPurchaseOrders(localOrders)
+      setOrderProducts((products) => {
+        const productsById = new Map(products.map((item) => [item.Id, item]))
+        for (const item of draftItems) {
+          const existing = productsById.get(item.Id)
+          if (existing) {
+            productsById.set(item.Id, {
+              ...existing,
+              Name: item.Name,
+              Quantity: Number(existing.Quantity || 0) + item.Quantity,
+              PurchaseAmount: item.PurchaseAmount,
+              PurchaseLaborcharge: item.PurchaseLaborcharge,
+              PurchaseTransportationcharge: item.PurchaseTransportationcharge,
+              ProductPrice: calculateProductPrice(item),
+            })
+          } else {
+            productsById.set(item.Id, {
+              _id: `local-product-${item.Id}`,
+              Name: item.Name,
+              Id: item.Id,
+              Quantity: item.Quantity,
+              PurchaseAmount: item.PurchaseAmount,
+              PurchaseLaborcharge: item.PurchaseLaborcharge,
+              PurchaseTransportationcharge: item.PurchaseTransportationcharge,
+              ProductPrice: calculateProductPrice(item),
+            })
+          }
+        }
+        return [...productsById.values()]
+      })
+      setDraftItems([])
+      setMessage(`Server unavailable. Purchase order ${localOrder.Id} was saved locally.`)
+
+      if (withWhatsApp) {
+        setWhatsappDraft({
+          message: formatPurchaseOrder({
+            purchaseOrder: localOrder,
+            preparedBy: 'Store staff',
+            preparedAt: new Date().toLocaleString(),
+          }),
+        })
+      }
     } finally {
       setIsSaving(false)
     }
@@ -541,7 +627,7 @@ const Purchase = () => {
                     className={styles.saveOrderButton}
                     type="button"
                     onClick={() => submitPurchaseOrder(true)}
-                    disabled={isSaving || isLoading || Boolean(loadError)}
+                    disabled={isSaving || isLoading}
                   >
                     {isSaving ? 'Saving…' : 'Place order & prepare WhatsApp'}
                   </button>
@@ -549,7 +635,7 @@ const Purchase = () => {
                     className={styles.secondaryButton}
                     type="button"
                     onClick={() => submitPurchaseOrder(false)}
-                    disabled={isSaving || isLoading || Boolean(loadError)}
+                    disabled={isSaving || isLoading}
                   >
                     Save order only
                   </button>
