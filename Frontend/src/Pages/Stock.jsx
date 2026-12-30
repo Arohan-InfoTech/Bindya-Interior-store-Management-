@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import styles from '../Styles/stock.module.css'
-import { resolveApiBaseUrl } from '../api'
+import { resolveApiBaseUrl, requestApi } from '../api'
 
 const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
@@ -28,26 +28,6 @@ const createEmptyProduct = () => ({
   PurchaseLaborcharge: '',
   PurchaseTransportationcharge: '',
 })
-
-const requestApi = async (url, options) => {
-  const response = await fetch(url, { credentials: 'include', ...options })
-  const responseText = await response.text()
-  let payload = {}
-
-  if (responseText) {
-    try {
-      payload = JSON.parse(responseText)
-    } catch {
-      throw new Error('The backend returned an invalid response.')
-    }
-  }
-
-  if (!response.ok) {
-    throw new Error(payload.message || `The request failed (${response.status}).`)
-  }
-
-  return payload
-}
 
 const Stock = () => {
   const [products, setProducts] = useState([])

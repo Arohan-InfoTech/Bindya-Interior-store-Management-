@@ -428,11 +428,13 @@ const createApp = (
     const allowedOrigins = (process.env.FRONTEND_ORIGINS || 'http://localhost:5173')
         .split(',')
         .map((origin) => origin.trim())
+        .map((origin) => origin.replace(/\/+$/, ''))
         .filter(Boolean);
 
     app.use(cors({
         origin: (origin, callback) => {
-            if (!origin || allowedOrigins.includes(origin)) {
+            const normalizedOrigin = origin?.replace(/\/+$/, '');
+            if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin) || allowedOrigins.includes('*')) {
                 callback(null, true);
                 return;
             }
