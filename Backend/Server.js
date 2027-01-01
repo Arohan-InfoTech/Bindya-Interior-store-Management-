@@ -425,7 +425,8 @@ const createApp = (
     PurchaseOrderModel = PurchaseOrder
 ) => {
     const app = express();
-    const allowedOrigins = (process.env.FRONTEND_ORIGINS || 'http://localhost:5173')
+    const allowedOrigins = (process.env.FRONTEND_ORIGINS ||
+        'http://localhost:5173,https://bindya-interior-store-management-1.onrender.com,https://bindya-interior-store-frontend.onrender.com')
         .split(',')
         .map((origin) => origin.trim())
         .map((origin) => origin.replace(/\/+$/, ''))
