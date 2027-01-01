@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bindya-interior-store-management
+    name: bindya-interior-store-management-backend-9mam
     runtime: node
     rootDir: Backend
     plan: free
@@ -31,7 +31,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://bindya-interior-store-management.onrender.com
+        value: https://bindya-interior-store-management-backend-9mam.onrender.com
     routes:
       - type: rewrite
         source: /dashboard
