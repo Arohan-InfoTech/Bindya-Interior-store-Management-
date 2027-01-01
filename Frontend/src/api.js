@@ -4,6 +4,14 @@ export const resolveApiBaseUrl = () => {
   return ''
 }
 
+export const isServerUnavailable = (error) => {
+  const message = error instanceof Error
+    ? error.message
+    : String(error || '')
+
+  return /\b(502|503|504)\b|fetch failed|failed to fetch|unable to connect|networkerror|server unavailable/i.test(message)
+}
+
 export const requestApi = async (url, options = {}) => {
   const attempts = 3
 
@@ -32,6 +40,14 @@ export const requestApi = async (url, options = {}) => {
 
       return payload
     } catch (error) {
+      if (attempt < attempts && (
+        isServerUnavailable(error) ||
+        /err_failed|network/i.test(error instanceof Error ? error.message : '')
+      )) {
+        await new Promise((resolve) => setTimeout(resolve, 800 * attempt))
+        continue
+      }
+
       throw new Error(
         error instanceof Error && error.message
           ? error.message
