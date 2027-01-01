@@ -425,6 +425,7 @@ const createApp = (
     PurchaseOrderModel = PurchaseOrder
 ) => {
     const app = express();
+    app.disable('x-powered-by');
 
     const allowedOrigins = [
         'https://bindya-interior-store-management-1.onrender.com',
@@ -444,7 +445,8 @@ const createApp = (
 
     app.use(cors({
         origin: (origin, callback) => {
-            if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+            const normalizedOrigin = origin?.trim().replace(/\/+$/, '');
+            if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
                 callback(null, true);
                 return;
             }
@@ -849,26 +851,49 @@ const ensureDefaultAdmin = async (UserModel = User) => {
 };
 
 const startServer = async () => {
-    try {
-        await connectToDatabase();
-        const onListening = () => {
-            const port = server.address().port;
-            console.log(`Server started at PORT ${port}`);
-            if (process.send) process.send({ type: 'ready', port });
-        };
-        const server = process.env.DESKTOP_APP === 'true'
-            ? app.listen(PORT, '127.0.0.1', onListening)
-            : app.listen(PORT, onListening);
-    } catch (error) {
-        console.error(`Backend startup failed: ${error.message}`);
-        if (process.send) {
-            process.send({
-                type: 'startup-error',
-                code: error.code,
-                message: error.message
-            });
+    const startDatabase = async () => {
+        try {
+            await connectToDatabase();
+            return true;
+        } catch (error) {
+            console.error(`Backend startup database error: ${error.message}`);
+            if (process.send) {
+                process.send({
+                    type: 'startup-error',
+                    code: error.code,
+                    message: error.message
+                });
+            }
+            return false;
         }
-        process.exitCode = 1;
+    };
+
+    if (process.env.DESKTOP_APP === 'true') {
+        if (!await startDatabase()) {
+            process.exitCode = 1;
+            return;
+        }
+    }
+
+    const onListening = () => {
+        const port = server.address().port;
+        console.log(`Server started at PORT ${port}`);
+        if (process.send) process.send({ type: 'ready', port });
+    };
+
+    const server = process.env.DESKTOP_APP === 'true'
+        ? app.listen(PORT, '127.0.0.1', onListening)
+        : app.listen(PORT, onListening);
+
+    server.on('error', (error) => {
+        console.error(`Backend listen failed: ${error.message}`);
+        if (process.send) {
+            process.send({ type: 'startup-error', code: error.code, message: error.message });
+        }
+    });
+
+    if (process.env.DESKTOP_APP !== 'true') {
+        await startDatabase();
     }
 };
 
