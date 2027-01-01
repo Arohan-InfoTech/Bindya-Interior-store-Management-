@@ -39,6 +39,12 @@ const connectToDatabase = async () => {
     } catch (error) {
         throw new Error(describeMongoConnectionError(error), { cause: error });
     }
+    mongoose.connection.on('error', (error) => {
+        console.error(`MongoDB connection error: ${describeMongoConnectionError(error)}`);
+    });
+    mongoose.connection.on('disconnected', () => {
+        console.warn('MongoDB disconnected. The API will keep running and retry the connection.');
+    });
     console.log(`Connected to MongoDB database "${mongoose.connection.name}".`);
 };
 

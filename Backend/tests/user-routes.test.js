@@ -71,9 +71,11 @@ test('allows the configured frontend origin for login preflight requests', async
   }
 })
 
-test('allows HTTPS Render frontend origins for API requests', async () => {
+test('reflects HTTPS browser origins for API requests', async () => {
   const previousOrigins = process.env.FRONTEND_ORIGINS
+  const previousClientUrl = process.env.CLIENT_URL
   delete process.env.FRONTEND_ORIGINS
+  process.env.CLIENT_URL = 'https://another-store-app.onrender.com'
 
   const app = createApp(undefined, undefined, undefined, undefined, {
     requireAuth: false
@@ -95,6 +97,8 @@ test('allows HTTPS Render frontend origins for API requests', async () => {
     })
     if (previousOrigins === undefined) delete process.env.FRONTEND_ORIGINS
     else process.env.FRONTEND_ORIGINS = previousOrigins
+    if (previousClientUrl === undefined) delete process.env.CLIENT_URL
+    else process.env.CLIENT_URL = previousClientUrl
   }
 })
 

@@ -425,44 +425,34 @@ const createApp = (
     PurchaseOrderModel = PurchaseOrder
 ) => {
     const app = express();
-    const allowedOrigins = (process.env.FRONTEND_ORIGINS ||
-        'http://localhost:5173,https://bindya-interior-store-management-1.onrender.com,https://bindya-interior-store-frontend.onrender.com')
+
+    const allowedOrigins = [
+        'https://bindya-interior-store-management-1.onrender.com',
+        'http://localhost:5173',
+        'http://localhost:3000'
+    ];
+    const extraOrigins = [
+        process.env.CLIENT_URL || '',
+        process.env.FRONTEND_ORIGINS || ''
+    ].join(',');
+    for (const origin of extraOrigins
         .split(',')
-        .map((origin) => origin.trim())
-        .map((origin) => origin.replace(/\/+$/, ''))
-        .filter(Boolean);
+        .map((value) => value.trim().replace(/\/+$/, ''))
+        .filter(Boolean)) {
+        if (!allowedOrigins.includes(origin)) allowedOrigins.push(origin);
+    }
 
     app.use(cors({
         origin: (origin, callback) => {
-            if (!origin) {
+            if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
                 callback(null, true);
                 return;
             }
-
-            const normalizedOrigin = origin.trim().replace(/\/+$/, '');
-            if (allowedOrigins.includes(normalizedOrigin) || allowedOrigins.includes('*')) {
-                callback(null, true);
-                return;
-            }
-
-            try {
-                const originUrl = new URL(normalizedOrigin);
-                if (
-                    originUrl.protocol === 'https:' &&
-                    originUrl.hostname.endsWith('.onrender.com')
-                ) {
-                    callback(null, true);
-                    return;
-                }
-            } catch {
-                // The origin is malformed or absent.
-            }
-
-            callback(null, false);
+            callback(new Error(`Origin ${origin} is not allowed by CORS.`));
         },
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-        allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+        allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Cookie'],
         optionsSuccessStatus: 204
     }));
     app.use(cookieParser());
