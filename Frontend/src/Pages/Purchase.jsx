@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from '../Styles/purchase.module.css'
-import { isServerUnavailable, resolveApiBaseUrl, requestApi } from '../api'
+import { resolveApiBaseUrl, requestApi } from '../api'
 
 const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
@@ -709,17 +709,8 @@ const Purchase = () => {
           </div>
         ) : loadError ? (
           <div className={styles.emptyState} role="alert">
-            <p>
-              {isServerUnavailable(new Error(loadError))
-                ? 'Server unavailable, please retry'
-                : 'Purchase products could not be loaded.'}
-            </p>
-            {!isServerUnavailable(new Error(loadError)) && <span>{loadError}</span>}
-            {isServerUnavailable(new Error(loadError)) && (
-              <button className={styles.secondaryButton} type="button" onClick={refreshProducts}>
-                Retry
-              </button>
-            )}
+            <p>Purchase products could not be loaded.</p>
+            <span>{loadError}</span>
           </div>
         ) : orderProducts.length ? (
           <>

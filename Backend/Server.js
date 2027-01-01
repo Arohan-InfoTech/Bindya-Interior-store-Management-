@@ -468,8 +468,9 @@ const createApp = (
             2: 'connecting',
             3: 'disconnecting'
         }[mongoState] || 'unknown';
-        return res.status(200).json({
-            status: mongodb === 'connected' ? 'ok' : 'degraded',
+        const isHealthy = mongodb === 'connected';
+        return res.status(isHealthy ? 200 : 503).json({
+            status: isHealthy ? 'ok' : 'degraded',
             server: 'running',
             mongodb
         });

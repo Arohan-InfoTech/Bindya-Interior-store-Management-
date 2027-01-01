@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from '../Styles/billing.module.css'
-import { isServerUnavailable, resolveApiBaseUrl, requestApi } from '../api'
+import { resolveApiBaseUrl, requestApi } from '../api'
 
 const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
@@ -331,12 +331,7 @@ const Billing = () => {
 
       {dataError && (
         <div className={styles.errorBanner} role="alert">
-          {isServerUnavailable(new Error(dataError))
-            ? 'Server unavailable, please retry'
-            : `Billing data could not be loaded: ${dataError}`}
-          {isServerUnavailable(new Error(dataError)) && (
-            <button type="button" onClick={refreshBills}>Retry</button>
-          )}
+          Billing data could not be loaded: {dataError}
         </div>
       )}
 

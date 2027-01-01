@@ -68,8 +68,6 @@ const Dashboard = () => {
 
   useEffect(() => {
     let active = true
-    setIsLoading(true)
-    setAreNotesLoading(true)
 
     const loadDashboardData = async () => {
       try {

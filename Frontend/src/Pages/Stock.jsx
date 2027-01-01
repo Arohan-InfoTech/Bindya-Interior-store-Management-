@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import styles from '../Styles/stock.module.css'
-import { isServerUnavailable, resolveApiBaseUrl, requestApi } from '../api'
+import { resolveApiBaseUrl, requestApi } from '../api'
 
 const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
@@ -259,14 +259,10 @@ const Stock = () => {
 
           {loadError ? (
             <div className={styles.errorState} role="alert">
-              <strong>
-                {isServerUnavailable(new Error(loadError))
-                  ? 'Server unavailable, please retry'
-                  : 'Stock could not be loaded.'}
-              </strong>
-              {!isServerUnavailable(new Error(loadError)) && <span>{loadError}</span>}
+              <strong>Stock could not be loaded.</strong>
+              <span>{loadError}</span>
               <button className={styles.secondaryButton} type="button" onClick={refreshProducts}>
-                Retry
+                Try again
               </button>
             </div>
           ) : isLoading ? (
@@ -339,17 +335,8 @@ const Stock = () => {
 
             {loadError ? (
               <div className={styles.errorState} role="alert">
-                <strong>
-                  {isServerUnavailable(new Error(loadError))
-                    ? 'Server unavailable, please retry'
-                    : 'Products could not be loaded.'}
-                </strong>
-                {!isServerUnavailable(new Error(loadError)) && <span>{loadError}</span>}
-                {isServerUnavailable(new Error(loadError)) && (
-                  <button className={styles.secondaryButton} type="button" onClick={refreshProducts}>
-                    Retry
-                  </button>
-                )}
+                <strong>Products could not be loaded.</strong>
+                <span>{loadError}</span>
               </div>
             ) : isLoading ? (
               <div className={styles.emptyState} role="status">Loading products...</div>
