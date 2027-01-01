@@ -684,6 +684,10 @@
 }
 
 .errorBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   margin: 0 0 18px;
   padding: 12px 14px;
   border: 1px solid #f0d7d4;
@@ -691,6 +695,18 @@
   color: #8d4541;
   background: #fff7f6;
   font-size: 13px;
+}
+
+.errorBanner button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #d7b1ab;
+  border-radius: 8px;
+  color: #8d4541;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
 }
 
 .visuallyHidden {

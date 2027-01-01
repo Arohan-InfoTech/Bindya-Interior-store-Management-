@@ -1,3 +1,28 @@
+.serverUnavailable {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 24px 12px;
+    padding: 12px 14px;
+    border: 1px solid #e8c98b;
+    border-radius: 10px;
+    color: #74541f;
+    background: #fffaf0;
+}
+
+.serverUnavailable button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid #cda95f;
+    border-radius: 8px;
+    color: #74541f;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
 .dashboard {
     display: flex;
     width: 100%;

@@ -3,7 +3,7 @@ import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
 import styles from '../Styles/dashboard.module.css'
-import { resolveApiBaseUrl, requestApi } from '../api'
+import { isServerUnavailable, resolveApiBaseUrl, requestApi } from '../api'
 
 const API_BASE_URL = resolveApiBaseUrl()
 const BILLS_API_URL = `${API_BASE_URL}/api/bills`
@@ -52,6 +52,7 @@ const Dashboard = () => {
   const [areNotesLoading, setAreNotesLoading] = useState(true)
   const [isSavingNote, setIsSavingNote] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
+  const [reloadKey, setReloadKey] = useState(0)
 
   const editor = useEditor({
     extensions: NOTE_EXTENSIONS,
@@ -67,6 +68,8 @@ const Dashboard = () => {
 
   useEffect(() => {
     let active = true
+    setIsLoading(true)
+    setAreNotesLoading(true)
 
     const loadDashboardData = async () => {
       try {
@@ -112,7 +115,7 @@ const Dashboard = () => {
     return () => {
       active = false
     }
-  }, [])
+  }, [reloadKey])
 
   useEffect(() => {
     setCurrentTime(Date.now())
@@ -227,7 +230,21 @@ const Dashboard = () => {
   return (
     <>
       <h1><center>Dashboard</center></h1>
-      {error && <p role="alert">Dashboard data could not be loaded: {error}</p>}
+      {(error || notesError) && (
+        <div className={styles.serverUnavailable} role="alert">
+          <span>
+            {isServerUnavailable(new Error(error || notesError))
+              ? 'Server unavailable, please retry'
+              : 'Dashboard data could not be loaded'}
+          </span>
+          <button
+            type="button"
+            onClick={() => setReloadKey((key) => key + 1)}
+          >
+            Retry
+          </button>
+        </div>
+      )}
       <div className={styles.updatepanel}>
         <div className={styles.totalbills}>
           <h2>Total Bills this Month</h2>

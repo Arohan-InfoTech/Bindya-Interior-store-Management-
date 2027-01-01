@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const mongoose = require('mongoose');
 const path = require('node:path');
 const Product = require('./Models/Product');
 const Bill = require('./Models/Bill');
@@ -459,7 +460,20 @@ const createApp = (
     }));
     app.use(cookieParser());
     app.use(express.json({ limit: '1mb' }));
-    app.get('/api/health', (req, res) => res.status(200).json({ status: 'ok' }));
+    app.get('/api/health', (req, res) => {
+        const mongoState = mongoose.connection.readyState;
+        const mongodb = {
+            0: 'disconnected',
+            1: 'connected',
+            2: 'connecting',
+            3: 'disconnecting'
+        }[mongoState] || 'unknown';
+        return res.status(200).json({
+            status: mongodb === 'connected' ? 'ok' : 'degraded',
+            server: 'running',
+            mongodb
+        });
+    });
     registerUserRoutes(app, UserModel);
     if (requireAuth) {
         app.use('/api', requireAuthentication);
