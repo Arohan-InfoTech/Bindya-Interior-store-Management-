@@ -1,6 +1,6 @@
 export const resolveApiBaseUrl = () => {
   const configuredUrl = (import.meta.env.VITE_API_URL || '').trim()
-  if (configuredUrl) return configuredUrl.replace(/\/+$/, '')
+  if (configuredUrl) return configuredUrl.replace(/\/+$/, '').replace(/\/api$/, '')
 
   if (typeof window === 'undefined') return ''
 

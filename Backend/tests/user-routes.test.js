@@ -71,6 +71,33 @@ test('allows the configured frontend origin for login preflight requests', async
   }
 })
 
+test('allows HTTPS Render frontend origins for API requests', async () => {
+  const previousOrigins = process.env.FRONTEND_ORIGINS
+  delete process.env.FRONTEND_ORIGINS
+
+  const app = createApp(undefined, undefined, undefined, undefined, {
+    requireAuth: false
+  })
+  const server = app.listen(0)
+  await once(server, 'listening')
+
+  try {
+    const origin = 'https://another-store-app.onrender.com'
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/api/health`, {
+      headers: { Origin: origin }
+    })
+
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('access-control-allow-origin'), origin)
+  } finally {
+    await new Promise((resolve, reject) => {
+      server.close(error => error ? reject(error) : resolve())
+    })
+    if (previousOrigins === undefined) delete process.env.FRONTEND_ORIGINS
+    else process.env.FRONTEND_ORIGINS = previousOrigins
+  }
+})
+
 const createMockUserModel = () => {
   const users = []
 

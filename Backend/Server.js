@@ -434,27 +434,36 @@ const createApp = (
 
     app.use(cors({
         origin: (origin, callback) => {
-            const normalizedOrigin = origin?.trim().replace(/\/+$/, '');
-            if (!normalizedOrigin || allowedOrigins.includes(normalizedOrigin) || allowedOrigins.includes('*')) {
+            if (!origin) {
                 callback(null, true);
                 return;
             }
+
+            const normalizedOrigin = origin.trim().replace(/\/+$/, '');
+            if (allowedOrigins.includes(normalizedOrigin) || allowedOrigins.includes('*')) {
+                callback(null, true);
+                return;
+            }
+
             try {
-                const originUrl = new URL(origin);
-                if (originUrl.protocol === 'https:' &&
-                    (
-                        originUrl.hostname === 'bindya-interior-store-management-1.onrender.com' ||
-                        originUrl.hostname === 'bindya-interior-store-frontend.onrender.com'
-                    )) {
+                const originUrl = new URL(normalizedOrigin);
+                if (
+                    originUrl.protocol === 'https:' &&
+                    originUrl.hostname.endsWith('.onrender.com')
+                ) {
                     callback(null, true);
                     return;
                 }
             } catch {
                 // The origin is malformed or absent.
             }
+
             callback(null, false);
         },
-        credentials: true
+        credentials: true,
+        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+        optionsSuccessStatus: 204
     }));
     app.use(cookieParser());
     app.use(express.json({ limit: '1mb' }));
