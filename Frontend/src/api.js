@@ -1,7 +1,17 @@
 export const resolveApiBaseUrl = () => {
   const configuredUrl = (import.meta.env.VITE_API_URL || '').trim()
-  if (configuredUrl) return configuredUrl.replace(/\/+$/, '').replace(/\/api$/, '')
-  return ''
+  const normalizedConfiguredUrl = configuredUrl
+    .replace(/\/+$/, '')
+    .replace(/\/api$/, '')
+
+  if (
+    normalizedConfiguredUrl === 'https://bindya-interior-store-management.onrender.com'
+  ) {
+    return 'https://bindya-interior-store-management-backend-9mam.onrender.com'
+  }
+
+  return normalizedConfiguredUrl ||
+    'https://bindya-interior-store-management-backend-9mam.onrender.com'
 }
 
 export const isServerUnavailable = (error) => {
