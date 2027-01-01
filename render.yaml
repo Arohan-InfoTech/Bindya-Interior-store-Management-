@@ -34,11 +34,5 @@ services:
         value: https://bindya-interior-store-management.onrender.com
     routes:
       - type: rewrite
-        source: /dashboard
-        destination: /index.html
-      - type: rewrite
-        source: /dashboard/*
-        destination: /index.html
-      - type: rewrite
         source: /*
         destination: /index.html
