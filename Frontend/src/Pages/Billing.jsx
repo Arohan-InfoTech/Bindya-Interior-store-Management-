@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from '../Styles/billing.module.css'
 import { resolveApiBaseUrl, requestApi } from '../api'
+import { downloadDocumentPdf, previewDocumentPdf } from '../utils/pdf'
 
 const API_BASE_URL = resolveApiBaseUrl()
 const PRODUCTS_API_URL = `${API_BASE_URL}/api/products`
@@ -125,6 +126,22 @@ const Billing = () => {
     Number(receivedAmount || 0) - productTotal - siteLaborAmount - siteTransportationAmount,
   )
   const selectedBill = bills.find((bill) => getBillKey(bill) === selectedBillKey)
+  const getBillPdfOptions = (bill) => ({
+    kind: 'bill',
+    clientName: bill.ClientName,
+    clientMobile: bill.ClientMobile,
+    date: bill.BillingDate,
+    documentId: bill.Id,
+    products: bill.Products,
+    charges: {
+      labor: bill.Sitelaborcharge,
+      transportation: bill.SiteTransportationcharge,
+      bi: bill.BindyaInteriorcharge,
+    },
+    discountValue: bill.DiscountValue,
+    discountAmount: bill.DiscountAmount,
+    totalPayable: bill.TotalPayableAmount,
+  })
   const invalidAnalysisRange = analysisStartDate && analysisEndDate && analysisStartDate > analysisEndDate
   const analysisBills = invalidAnalysisRange
     ? []
@@ -675,8 +692,19 @@ const Billing = () => {
                   </p>
                 </div>
                 <div className={styles.clientCopyActions}>
-                  <button className={styles.secondaryButton} type="button" onClick={() => window.print()}>
-                    Print bill
+                  <button
+                    className={styles.secondaryButton}
+                    type="button"
+                    onClick={() => previewDocumentPdf(getBillPdfOptions(selectedBill))}
+                  >
+                    Preview PDF
+                  </button>
+                  <button
+                    className={styles.primaryButton}
+                    type="button"
+                    onClick={() => downloadDocumentPdf(getBillPdfOptions(selectedBill))}
+                  >
+                    Download PDF
                   </button>
                   <button
                     className={styles.secondaryButton}

@@ -10,6 +10,7 @@ const mongoose = require('mongoose');
 const path = require('node:path');
 const Product = require('./Models/Product');
 const Bill = require('./Models/Bill');
+const Quotation = require('./Models/Quotation');
 const PurchaseOrder = require('./Models/PurchaseOrder');
 const Note = require('./Models/Note');
 const User = require('./Models/User');
@@ -340,6 +341,124 @@ const buildBillData = async (body, ProductModel) => {
     };
 };
 
+const buildQuotationData = async (body, ProductModel) => {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        throw createApiError(400, 'A quotation object is required.');
+    }
+
+    const quotationId = typeof body.Id === 'string' ? body.Id.trim() : '';
+    const clientName = typeof body.ClientName === 'string' ? body.ClientName.trim() : '';
+    const clientMobile = typeof body.ClientMobile === 'string' ? body.ClientMobile.trim() : '';
+    const quotationDate = typeof body.QuotationDate === 'string' ? body.QuotationDate : '';
+    const dateParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(quotationDate);
+    const parsedDate = dateParts
+        ? new Date(Date.UTC(Number(dateParts[1]), Number(dateParts[2]) - 1, Number(dateParts[3])))
+        : null;
+
+    if (!quotationId || quotationId.length > 80) {
+        throw createApiError(400, 'Enter a quotation number or Id (up to 80 characters).');
+    }
+    if (!clientName || !clientMobile || !parsedDate ||
+        parsedDate.toISOString().slice(0, 10) !== quotationDate) {
+        throw createApiError(400, 'Enter a client name, mobile number, and valid quotation date.');
+    }
+    if (!Array.isArray(body.Products) || body.Products.length === 0) {
+        throw createApiError(400, 'Add at least one product to the quotation.');
+    }
+
+    const chargeFields = [
+        ['Sitelaborcharge', 'Site labor charge'],
+        ['SiteTransportationcharge', 'Site transportation charge'],
+        ['BindyaInteriorcharge', 'BI charge']
+    ];
+    const charges = {};
+    for (const [field, label] of chargeFields) {
+        const rawValue = body[field];
+        const value = rawValue === null ||
+            (typeof rawValue === 'string' && !rawValue.trim())
+            ? NaN
+            : Number(rawValue);
+        if (!Number.isFinite(value) || value < 0) {
+            throw createApiError(400, `${label} must be a non-negative number.`);
+        }
+        charges[field] = roundCurrency(value);
+    }
+
+    const discountType = body.DiscountType === 'percentage' ? 'percentage' : 'amount';
+    const rawDiscountValue = body.DiscountValue;
+    const discountValue = rawDiscountValue === null ||
+        rawDiscountValue === undefined ||
+        (typeof rawDiscountValue === 'string' && !rawDiscountValue.trim())
+        ? 0
+        : Number(rawDiscountValue);
+    if (!Number.isFinite(discountValue) || discountValue < 0) {
+        throw createApiError(400, 'Discount value must be a non-negative number.');
+    }
+    if (discountType === 'percentage' && discountValue >= 100) {
+        throw createApiError(400, 'Discount percentage must be less than 100.');
+    }
+
+    const quotedProducts = [];
+    for (const [index, item] of body.Products.entries()) {
+        const productId = typeof item?.ProductId === 'string' ? item.ProductId.trim() : '';
+        const quantity = Number(item?.Quantity);
+        if (!productId || !Number.isFinite(quantity) || quantity <= 0) {
+            throw createApiError(400, `Product row ${index + 1} needs a valid product and quantity.`);
+        }
+
+        const product = await ProductModel.findOne({ Id: productId });
+        if (!product) {
+            throw createApiError(404, `Product "${productId}" was not found.`);
+        }
+
+        const productPrice = calculateProductPrice(product);
+        quotedProducts.push({
+            SrNo: index + 1,
+            ProductName: product.Name,
+            ProductId: product.Id,
+            Quantity: quantity,
+            ProductPrice: productPrice,
+            LineTotal: roundCurrency(productPrice * quantity)
+        });
+    }
+
+    const productsTotal = quotedProducts.reduce((total, item) => total + item.LineTotal, 0);
+    const baseAmount = roundCurrency(
+        productsTotal +
+        charges.Sitelaborcharge +
+        charges.SiteTransportationcharge +
+        charges.BindyaInteriorcharge
+    );
+    const discountRecoveryAmount = roundCurrency(
+        discountType === 'percentage'
+            ? baseAmount * discountValue / (100 - discountValue)
+            : discountValue
+    );
+    const laborRecovery = roundCurrency(discountRecoveryAmount / 3);
+    const transportationRecovery = laborRecovery;
+    const biRecovery = roundCurrency(
+        discountRecoveryAmount - laborRecovery - transportationRecovery
+    );
+
+    return {
+        Id: quotationId,
+        ClientName: clientName,
+        ClientMobile: clientMobile,
+        QuotationDate: quotationDate,
+        Products: quotedProducts,
+        Sitelaborcharge: roundCurrency(charges.Sitelaborcharge + laborRecovery),
+        SiteTransportationcharge: roundCurrency(
+            charges.SiteTransportationcharge + transportationRecovery
+        ),
+        BindyaInteriorcharge: roundCurrency(charges.BindyaInteriorcharge + biRecovery),
+        DiscountType: discountType,
+        DiscountValue: roundCurrency(discountValue),
+        DiscountAmount: discountRecoveryAmount,
+        DiscountRecoveryAmount: discountRecoveryAmount,
+        TotalPayableAmount: baseAmount
+    };
+};
+
 const buildPurchaseOrderData = (body) => {
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
         throw createApiError(400, 'A purchase order object is required.');
@@ -423,7 +542,8 @@ const createApp = (
     NoteModel = Note,
     UserModel = User,
     { requireAuth = false } = {},
-    PurchaseOrderModel = PurchaseOrder
+    PurchaseOrderModel = PurchaseOrder,
+    QuotationModel = Quotation
 ) => {
     const app = express();
     app.disable('x-powered-by');
@@ -431,6 +551,7 @@ const createApp = (
     const allowedOrigins = [
         'https://bindya-interior-store-management-1.onrender.com',
         'http://localhost:5173',
+        'http://127.0.0.1:5173',
         'http://localhost:3000'
     ];
     const extraOrigins = [
@@ -488,6 +609,11 @@ const createApp = (
     app.get('/api/bills', async (req, res) => {
         const bills = await BillModel.find().sort({ createdAt: -1 });
         res.json(bills);
+    });
+
+    app.get('/api/quotations', async (req, res) => {
+        const quotations = await QuotationModel.find().sort({ createdAt: -1 });
+        res.json(quotations);
     });
 
     app.get('/api/purchase-orders', async (req, res) => {
@@ -587,6 +713,55 @@ const createApp = (
             throw error;
         }
         return res.json(existingBill);
+    });
+
+    app.post('/api/quotations', async (req, res) => {
+        const quotationData = await buildQuotationData(req.body, ProductModel);
+        if (await QuotationModel.findOne({ Id: quotationData.Id })) {
+            return res.status(409).json({ message: `Quotation "${quotationData.Id}" already exists.` });
+        }
+        try {
+            const quotation = new QuotationModel(quotationData);
+            await quotation.save();
+            return res.status(201).json(quotation);
+        } catch (error) {
+            if (error.code === 11000) {
+                return res.status(409).json({ message: `Quotation "${quotationData.Id}" already exists.` });
+            }
+            throw error;
+        }
+    });
+
+    app.put('/api/quotations/:id', async (req, res) => {
+        const existingQuotation = await QuotationModel.findOne({ Id: req.params.id });
+        if (!existingQuotation) {
+            return res.status(404).json({ message: 'Quotation was not found.' });
+        }
+
+        const quotationData = await buildQuotationData(req.body, ProductModel);
+        if (quotationData.Id !== existingQuotation.Id &&
+            await QuotationModel.findOne({ Id: quotationData.Id })) {
+            return res.status(409).json({ message: `Quotation "${quotationData.Id}" already exists.` });
+        }
+
+        Object.assign(existingQuotation, quotationData);
+        try {
+            await existingQuotation.save();
+            return res.json(existingQuotation);
+        } catch (error) {
+            if (error.code === 11000) {
+                return res.status(409).json({ message: `Quotation "${quotationData.Id}" already exists.` });
+            }
+            throw error;
+        }
+    });
+
+    app.delete('/api/quotations/:id', async (req, res) => {
+        const quotation = await QuotationModel.findOneAndDelete({ Id: req.params.id });
+        if (!quotation) {
+            return res.status(404).json({ message: 'Quotation was not found.' });
+        }
+        return res.status(204).send();
     });
 
     app.post('/api/purchase-orders', async (req, res) => {
